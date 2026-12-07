@@ -1,0 +1,54 @@
+# ============================================================
+# PDF Chatbot - Requirements File
+# Project: RAG-based PDF Chatbot using LangChain + Gemini AI
+# ============================================================
+# To install:  pip install -r requirements.txt
+# To freeze current env: pip freeze > requirements_freeze.txt
+# Python version recommended: 3.10+
+# ============================================================
+
+
+# ---------------------------
+# UI Framework
+# ---------------------------
+streamlit==1.58.0               # Web UI for the chatbot interface
+
+
+# ---------------------------
+# LangChain Core & Ecosystem
+# ---------------------------
+langchain==1.3.4                # Main LangChain framework
+langchain-core==1.4.0           # Core abstractions (prompts, runnables, etc.)
+langchain-classic==1.0.7        # create_stuff_documents_chain, create_retrieval_chain (moved here in v1.x)
+langchain-community==0.4.2      # Community loaders (PyPDFLoader, etc.)
+langchain-text-splitters==1.1.2 # RecursiveCharacterTextSplitter
+
+
+# ---------------------------
+# Google Generative AI (LLM + Embeddings)
+# ---------------------------
+langchain-google-genai==4.2.4   # LangChain integration for Gemini models
+google-generativeai==0.8.6      # Google GenAI SDK (legacy, used by langchain-google-genai)
+google-genai==2.7.0             # New Google GenAI SDK (underlying dependency)
+
+
+# ---------------------------
+# Vector Store (ChromaDB)
+# ---------------------------
+# NOTE: langchain-chroma and chromadb are NOT yet installed in the venv.
+# Install them manually before running the vector store module:
+#   pip install langchain-chroma chromadb
+langchain-chroma                # LangChain wrapper for ChromaDB vector store
+chromadb                        # ChromaDB vector database
+
+
+# ---------------------------
+# PDF Processing
+# ---------------------------
+pypdf==6.12.2                   # Pure-Python PDF reader (used by PyPDFLoader)
+
+
+# ---------------------------
+# Environment & Config
+# ---------------------------
+python-dotenv==1.2.2            # Load GOOGLE_API_KEY from .env file
